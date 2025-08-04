@@ -1,0 +1,214 @@
+1.Develop a Test toOpen a Chrome Browser Using Selenium Web Driver
+package program1;
+importorg.openqa.selenium.WebDriver;
+importorg.openqa.selenium.chrome.ChromeDriver;
+public class selenium1 {
+public static void main(String[] args) {
+// TODO Auto-generated method stub
+System.setProperty("webdriver.chrome.driver","/home/skasc/Downloads/chromedriver”);
+WebDriver driver=newChromeDriver();
+driver.get("http://www.google.com");
+}
+}
+
+
+
+2.Print a Message to Display That the Website Is Opened 
+Successfully Wait For 5 Seconds and Close the Browser
+package ptrogram1;
+importorg.openqa.selenium.WebDriver;
+importorg.openqa.selenium.chrome.ChromeDriver;
+publicclass selenium1 {
+publicstaticvoid main(String[] args) throws IntteruptedException {
+// TODO Auto-generated method stub
+System.setProperty("webdriver.chrome.driver","/home/skasc/Downloads/chromedriver”);
+WebDriver driver=newChromeDriver();
+driver.get("http://www.google.com");
+System.out.println(“WEBSITE IS OPENED SUCCESSFULLY”);
+Thread.sleep(5000);
+driver.close();
+}
+}
+
+
+3.Develop Tests to Upload a File with Send Keys Method by Using Web Driver
+package ptrogram1;
+importorg.openqa.selenium.By;
+importorg.openqa.selenium.Keys;
+importorg.openqa.selenium.WebDriver;
+importorg.openqa.selenium.chrome.ChromeDriver;
+public class selenium3 {
+public static void main(String[] args) throws InterruptedException {
+// TODO Auto-generated method stub
+System.setProperty("webdriver.chrome.driver","/home/skasc/Downloads/chromedriver”);
+WebDriver driver=new ChromeDriver();
+driver.get("http://www.google.com");
+driver.findElement(By.name("q")).sendKeys("selenium");
+driver.findElement(By.name("q")).sendKeys(Keys.ENTER);
+driver.findElement(By.className("Tg7LZd")).click();
+}
+}
+
+
+4.Automate To Access A Link In Selenium Web Driver By Linktext() And 
+Partiallinktext()
+packagenewpackage;
+importorg.openqa.selenium.By;
+importorg.openqa.selenium.WebDriver;
+importorg.openqa.selenium.chrome.ChromeDriver;
+public class selenium4 {
+public static void main(String[] args) {
+// TODO Auto-generated method stub
+System.setProperty("webdriver.chrome.driver","/home/skasc/Downloads/chromedriver");
+WebDriver driver = new ChromeDriver();
+driver.get("https://www.google.com");
+driver.findElement(By.linkText("Sign in")).click();
+driver.findElement(By.partialLinkText("Sign")).click();
+driver.findElement(By.id("identifierId")).sendKeys("rsugu1983@gmail.com");
+}
+}
+
+
+5.Locate a Link by Selecting Multiple Items InA Dropdown
+packagenewpackage;
+importorg.openqa.selenium.By;
+importorg.openqa.selenium.WebDriver;
+importorg.openqa.selenium.chrome.ChromeDriver;
+importorg.openqa.selenium.support.ui.Select;
+public class selenium5 {
+public static void main(String[] args) throws InterruptedException {
+// TODO Auto-generated method stub
+System.setProperty("webdriver.chrome.driver","/home/skasc/Downloads/chromedriver");
+WebDriver driver = new ChromeDriver();
+driver.get("https://portal2.passportindia.gov.in/AppOnlineProject/user/RegistrationBaseAction");
+driver.manage().window().maximize();
+Select passportoffice = new Select (driver.findElement(By.name("dcdrLocation")));
+passportoffice.selectByIndex(5);
+Thread.sleep(2000);
+passportoffice.selectByValue("1");
+Thread.sleep(2000);
+passportoffice.selectByVisibleText("Chennai");
+Thread.sleep(2000);
+}
+}
+
+
+6.Develop atest To Locate a Frame Using Tag Name
+packagenewpackage;
+importorg.openqa.selenium.By;
+importorg.openqa.selenium.WebDriver;
+importorg.openqa.selenium.chrome.ChromeDriver;
+public class selenium6 {
+public static void main(String[] args) throws InterruptedException {
+// TODO Auto-generated method stub
+System.setProperty("webdriver.chrome.driver","/home/skasc/Downloads/chromedriver");
+WebDriver driver = new ChromeDriver();
+driver.get("https://www.w3schools.com/tags/tryit.asp?filename=tryhtml_button_test");
+driver.manage().window().maximize();
+driver.switchTo().frame("iframeResult");
+driver.findElement(By.xpath("/html/body/button")).click();
+driver.switchTo().defaultContent();
+}
+}
+
+
+
+
+
+
+
+Test the Case to Submit a Login Form Using Web Driver
+packagenewpackage;
+importjava.util.Scanner;
+importorg.openqa.selenium.By;
+importorg.openqa.selenium.WebDriver;
+importorg.openqa.selenium.chrome.ChromeDriver;
+public class selenium7 {
+public static void main(String[] args) throws InterruptedException {
+// TODO Auto-generated method stub
+System.setProperty("webdriver.chrome.driver","/home/skasc/Downloads/chromedriver");
+WebDriver driver = new ChromeDriver();
+driver.get("http://newtours.demoaut.com/");
+@SuppressWarnings("resource")
+Scanner scn = new Scanner(System.in);
+System.out.println("Enter username");
+String uname = scn.nextLine();
+System.out.println("Enter password");
+String pwd = scn.nextLine();
+driver.findElement(By.name("userName")).sendKeys(uname);
+driver.findElement(By.name("password")).sendKeys(pwd);
+driver.findElement(By.xpath("/html/body/div/table/tbody/tr/td[2]/table/tbody/tr[4]/td/table/tbody
+/tr/td[2]/table/tbody/tr[2]/td[3]/form/table/tbody/tr[4]/td/table/tbody/tr[4]/td[2]/div/input")).click(
+);
+}
+}
+Develop a Test to Synchronize with an implicit wait
+package pkg1;
+importorg.openqa.selenium.WebDriver;
+importorg.openqa.selenium.chrome.ChromeDriver;
+importjava.util.concurrent.TimeUnit;
+public class p8
+{
+public static void main(String[] args) throws InterruptedException
+{
+System.setProperty("webdriver.chrome.driver","/home/user/Downloads/
+chromedriver") ;
+WebDriver driver=new ChromeDriver();
+driver.get("https://phptravels.com/demo/");
+driver.manage().window().maximize() ;
+driver.manage().timeouts().implicitlyWait(30,TimeUnit.SECONDS);
+driver.close();
+}
+}
+Develop a Test to Synchronize with an explicit wait
+package pkg1;
+importorg.openqa.selenium.WebDriver;
+importorg.openqa.selenium.chrome.ChromeDriver;
+importorg.openqa.selenium.By;
+importorg.openqa.selenium.support.ui.ExpectedConditions;
+importorg.openqa.selenium.WebElement;
+importorg.openqa.selenium.support.ui.WebDriverWait;
+public class p9
+{
+public static void main(String[] args) throws InterruptedException
+{
+System.setProperty("webdriver.chrome.driver","/home/user/Downloads/
+chromedriver (3)");
+WebDriver driver = new ChromeDriver();
+WebDriverWait wait=new WebDriverWait(driver, 20);
+driver.get("http://demo.guru99.com/test/guru99home/”);
+driver.manage().window().maximize();
+WebElement guru99seleniumlink;
+guru99seleniumlink=wait.until(ExpectedConditions.visibilityOfElementLocated
+(By.xpath("/html/body/div[1]/section/div[2]/div/div[1]/div/div[1]/div/div/div/
+div[2]/div[2]/div/div/div/div/div[1]/div/div/a/i")));
+guru99seleniumlink.click();
+}
+}
+Test the case by Identifying and handling a pop-up window by its name
+package pkg1;
+importorg.openqa.selenium.By;
+importorg.openqa.selenium.Alert;
+importorg.openqa.selenium.WebDriver;
+importorg.openqa.selenium.chrome.ChromeDriver;
+public class p10
+{
+public static void main(String[] args) throws InterruptedException
+{
+System.setProperty("webdriver.chrome.driver","/home/user/Downloads/
+chromedriver (3)");
+WebDriver driver = new ChromeDriver();
+driver.get("http://demo.guru99.com/test/delete_customer.php");
+driver.findElement(By.name("cusid")).sendKeys("53920");
+driver.findElement(By.name("submit")).submit();
+// Switching to Alert
+Alert alert = driver.switchTo().alert();
+// Capturing alert message.
+String alertMessage= driver.switchTo().alert().getText();
+// Displaying alert message
+System.out.println(alertMessage);
+Thread.sleep(5000);
+// Accepting alert
+alert.accept();
+}
+}
